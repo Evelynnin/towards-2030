@@ -1,228 +1,261 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>走向2030 · 江城的纸上春光</title>
-		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>走向2030 · 江城的纸上春光</title>
+<meta name="description" content="走向2030 · 江城的纸上春光，七个可互动的城市故事。">
+<link rel="license" href="NOTICES.txt">
+<link rel="icon" type="image/png" href="index.icon.png">
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{padding:0;margin:0;width:100%;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#182d25;color:#fff5db;font-family:system-ui,"Microsoft Yahei","PingFang SC",sans-serif}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+#canvas{display:block;width:100vw;height:100vh;outline:0;background:#23342d}
+#desk{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;background:#23342d;z-index:2}
+#leaf{position:absolute;left:50%;top:50%;transform-origin:0 0;width:1600px;height:900px;overflow:hidden}
+#leaf>*{position:absolute;display:block}
+#leaf img{width:100%;height:100%;display:block;pointer-events:none}
+#leaf span{color:#344f46;white-space:pre;font-size:26px;line-height:47.3px;display:flex;align-items:center;letter-spacing:0}
+#leaf button{transition:transform .11s,filter .11s}
+@media(hover:hover){#leaf button:hover{transform:translateY(-4px) scale(1.032);filter:brightness(1.07)}}
+#leaf button:focus-visible{outline:3px solid #fff2bf;outline-offset:-7px;border-radius:60px}
+#leaf button:active{transform:translateY(3px) scale(.975)}
+#wait{position:absolute;inset:0;display:grid;place-items:center;background:#152a2294;z-index:4}
+#wait.first{background:#223e33}
+#label{margin:0 0 15px;letter-spacing:.06em;font-weight:600;font-size:17px}
+#label b{font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:0;font-weight:400}
+#paper{background:#fbf0d6;color:#2d4c3f;text-align:center;width:min(318px,80vw);padding:22px 26px;border-radius:15px;border:2px solid #fff9ef;box-shadow:0 8px 32px #202f2338}
+#paper:before{content:"◆";color:#b17a48;display:block;line-height:.8;font-size:13px;margin-bottom:13px}
+.first #paper{background:none;box-shadow:none;color:#fbedd3;border:none}
+.first #paper:before{color:#eabe82}
+#track{height:5px;border-radius:10px;background:#a99b8173;overflow:hidden}
+#bar{height:100%;width:0;background:#c08147;border-radius:10px;transition:width .14s}
+.first #bar{background:#f1ca91}
+#retry{padding:8px 22px;background:#355c49;color:#fff4df;border-radius:24px;margin-top:15px}
+#turn-phone{display:none;pointer-events:none}
+@media(orientation:portrait) and (pointer:coarse){
+ #turn-phone{display:block;position:absolute;top:11%;width:100%;text-align:center;font-size:16px;letter-spacing:.08em;color:#fff9e9;z-index:6}
 }
-
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
-}
-
-#canvas {
-	display: block;
-}
-
-#canvas:focus {
-	outline: none;
-}
-
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #242424;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		
-  #turn-phone { display:none; pointer-events:none; }
-  @media screen and (orientation:portrait) and (pointer:coarse) {
-    #turn-phone { display:block; position:fixed; top:11%; width:100%;
-      text-align:center; font:500 16px/1.6 system-ui,sans-serif; letter-spacing:0.08em;
-      color:#fff9e9; text-shadow:0 1px 5px #302b1e; z-index:2; }
-  }
-  </style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<meta name="description" content="走向2030 · 江城的纸上春光，七个可互动的城市故事。"><link rel="license" href="NOTICES.txt">
-	</head>
-	<body>
-  <div id="turn-phone">请将手机横过来游玩</div>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
-
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-		</div>
-
-		<script src="index.js"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":85860604,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
-
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
-
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
-	}
-}());
-		</script>
-	</body>
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="-1" aria-label="走向2030 互动绘本"></canvas>
+<div id="desk"><div id="leaf" hidden></div></div>
+<div id="turn-phone">请将手机横过来游玩</div>
+<div id="wait" class="first"><section id="paper"><div id="label" role="status">正在展开江城画卷</div><div id="track"><div id="bar"></div></div><button id="retry" hidden>重新加载</button></section></div>
+<noscript>请使用开启了 JavaScript 的浏览器。</noscript>
+<script>const gameData={"blobs":{"core":["core-a9e773b0.bin",2124144],"base":["base-c2141f97.bin",1172592],"b01":["b01-e1cd59b5.bin",2424520],"b03":["b03-df5fef49.bin",2500952],"b05":["b05-56940d3d.bin",2562456],"b06":["b06-351cd9f3.bin",2839608],"b07":["b07-7b8aa835.bin",2553112],"album":["album-031d3c37.bin",1356892],"l07":["l07-6a62e939.bin",3696268],"show":["show-ba32c31e.bin",13814124],"l01":["l01-5e73a433.bin",3054448],"l02":["l02-dbf7e27b.bin",5617452],"l03":["l03-9b813458.bin",2977968],"l04":["l04-b7b52109.bin",1389852],"l05":["l05-37e9be13.bin",4104444],"l06":["l06-e333b687.bin",6606876],"b02":["b02-54b8508a.bin",471724],"b04":["b04-0be0e797.bin",2098724],"prologue":["prologue-a2862d9a.bin",1939256],"map":["map-87d76340.bin",2566892],"engine1":["index.wasm.1.bin",18874368],"engine2":["index.wasm.2.bin",13138047]},"menu":{"home":[{"name":"Illustration","x":0,"y":0,"w":1600,"h":900,"src":"res://art/scenes/cover.png"},{"name":"Masthead","x":74,"y":109,"w":822,"h":371,"src":"res://art/ui/masthead.png"},{"name":"start","x":369,"y":672,"w":344,"h":130,"src":"res://art/ui/start.png","action":"prologue"},{"name":"choose","x":709,"y":680,"w":265,"h":114,"src":"res://art/ui/choose.png","action":"map"},{"name":"collection","x":970,"y":680,"w":261,"h":114,"src":"res://art/ui/collection.png","action":"album"},{"name":"TopBorder","x":0,"y":0,"w":1600,"h":36,"src":"res://art/ui/edge_full.png"},{"name":"BottomBorder","x":0,"y":864,"w":1600,"h":36,"src":"res://art/ui/edge_full.png","flip":true}],"prologue":[{"name":"Illustration","x":0,"y":0,"w":1600,"h":900,"src":"res://art/scenes/early.png"},{"name":"Story","x":86,"y":115,"w":728,"h":670,"src":"res://art/ui/prologue.png"},{"name":"prologue_back","x":146,"y":629,"w":100,"h":100,"src":"res://art/ui/prologue_back.png","action":"home"},{"name":"prologue_go","x":242,"y":627,"w":246,"h":104,"src":"res://art/ui/prologue_go.png","action":"map"},{"name":"TopBorder","x":0,"y":0,"w":1600,"h":36,"src":"res://art/ui/edge_full.png"},{"name":"BottomBorder","x":0,"y":864,"w":1600,"h":36,"src":"res://art/ui/edge_full.png","flip":true},{"name":"Narrative","x":160,"y":322.4375,"w":580,"h":94.625,"text":"2026 年的春天，一只燕子飞回江边。\n桥那头的工厂停了，山脚的稻田还等着水。"},{"name":"HowTo","x":160,"y":463.0625,"w":580,"h":141.9375,"text":"“十五五”是从 2026 年到 2030 年的五年。\n来当一次城市规划师，从身边的七件事开始，\n看看这座城会怎样变化。"}],"map":[{"name":"Illustration","x":0,"y":0,"w":1600,"h":900,"src":"res://art/scenes/map.png"},{"name":"back","x":32,"y":38,"w":100,"h":100,"src":"res://art/ui/back.png","action":"home"},{"name":"map_title","x":122,"y":38,"w":266,"h":100,"src":"res://art/ui/map_title.png"},{"name":"Progress","x":1117,"y":41,"w":245,"h":98,"src":"res://art/ui/progress0.png"},{"name":"map_album","x":1352,"y":38,"w":216,"h":104,"src":"res://art/ui/map_album.png","action":"album"},{"name":"District01","x":111,"y":312,"w":262,"h":102,"src":"res://art/ui/mark01_next.png","action":"brief01"},{"name":"District02","x":574,"y":279,"w":222,"h":96,"src":"res://art/ui/mark02_todo.png","action":"brief02"},{"name":"District03","x":113,"y":638,"w":248,"h":96,"src":"res://art/ui/mark03_todo.png","action":"brief03"},{"name":"District04","x":729,"y":461,"w":248,"h":96,"src":"res://art/ui/mark04_todo.png","action":"brief04"},{"name":"District05","x":1201,"y":264,"w":222,"h":96,"src":"res://art/ui/mark05_todo.png","action":"brief05"},{"name":"District06","x":605,"y":714,"w":222,"h":96,"src":"res://art/ui/mark06_todo.png","action":"brief06"},{"name":"District07","x":1212,"y":754,"w":222,"h":96,"src":"res://art/ui/mark07_todo.png","action":"brief07"},{"name":"TopBorder","x":0,"y":0,"w":1600,"h":26,"src":"res://art/ui/edge_thin.png"},{"name":"BottomBorder","x":0,"y":874,"w":1600,"h":26,"src":"res://art/ui/edge_thin.png","flip":true}]},"art":{"res://art/ui/back.png":["core",168,5992],"res://art/ui/choose.png":["core",6216,9336],"res://art/ui/collection.png":["core",15608,8504],"res://art/scenes/cover.png":["core",24168,1988724],"res://art/ui/edge_full.png":["core",2012952,1336],"res://art/ui/edge_thin.png":["core",2014344,1106],"res://art/ui/masthead.png":["core",2015512,96632],"res://art/ui/start.png":["core",2112200,11938],"res://art/scenes/early.png":["prologue",168,1913438],"res://art/ui/prologue_back.png":["prologue",1913672,5996],"res://art/ui/prologue_go.png":["prologue",1919736,5802],"res://art/ui/prologue.png":["prologue",1925608,13198],"res://art/ui/map_album.png":["map",168,4850],"res://art/ui/map_title.png":["map",5080,8096],"res://art/scenes/map.png":["map",13240,2311298],"res://art/ui/mark01_next.png":["map",2333656,8818],"res://art/ui/mark02_todo.png":["map",2361176,7448],"res://art/ui/mark03_todo.png":["map",2387912,7942],"res://art/ui/mark04_todo.png":["map",2414712,7730],"res://art/ui/mark05_todo.png":["map",2441528,7582],"res://art/ui/mark06_todo.png":["map",2467480,7440],"res://art/ui/mark07_todo.png":["map",2493480,7442],"res://art/ui/progress0.png":["map",2500984,6982]},"packs":{"play06":["l06"],"play07":["l07","show","b07"],"play01":["l01"],"play02":["l02"],"play03":["l03","b03"],"play04":["l04"],"play05":["l05","b05"],"brief01":["b01"],"brief03":["b03"],"brief05":["b05"],"brief06":["b06"],"brief07":["b07"],"brief04":["b04"],"prologue":["prologue"],"end":["prologue","album"],"map":["map"],"album":["album"],"result01":["l01"],"result02":["l02"],"result03":["l03"],"result04":["l04"],"result05":["l05"],"result06":["l06"],"result07":["l07"],"brief02":["b02"]},"conf":{"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3296736,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}};</script>
+<script>'use strict';
+window.Journey = (() => {
+ const {art,blobs,packs,menu,conf}=gameData;
+ const byId=s=>document.getElementById(s), canvas=byId('canvas'), desk=byId('desk'), leaf=byId('leaf');
+ const wait=byId('wait'), label=byId('label'), bar=byId('bar'), again=byId('retry');
+ const levels=['智造未来','烟火人间','希望的田野','幸福生活圈','绿色未来','守护家园','连接世界'];
+ const names={start:'开始游戏',choose:'选择关卡',collection:'成果册',map_album:'成果册',prologue_go:'进入地图',back:'返回首页',prologue_back:'返回首页'};
+ const promises=new Map(), installed=new Set(['core']), loaded={}, previews=new Map();
+ const objectURLs=[], pendingFiles=new Set();
+ let current='', busy=false, engine, engineFailure, entry, showTimer, tick, active=null, readyGame;
+ const connected=new Promise(resolve=>readyGame=resolve);
+ const hint=s=> s==='album'?'正在翻开成果册':s==='prologue'?'正在翻开序章':s==='map'?'正在展开地图':s==='end'?'正在展开城市画卷':s==='home'?'正在展开江城画卷':('正在进入'+(levels[+s.slice(-2)-1]||'江城'));
+ function resize(){
+   const s=Math.min(innerWidth/1600,innerHeight/900);
+   leaf.style.transform='scale('+s+') translate(-50%,-50%)';
+ }
+ resize();window.addEventListener('resize',resize);
+ const pause=ms=>new Promise(y=>setTimeout(y,ms));
+ function loading(msg,keys,now=false){
+   clearTimeout(showTimer);clearInterval(tick);again.hidden=true;
+   if(!now)wait.classList.remove('first');
+   wait.hidden=!now;
+   bar.style.width='0%';
+   const update=()=>{
+     const size=keys.reduce((v,k)=>v+blobs[k][1],0);
+     const got=keys.reduce((v,k)=>v+(loaded[k]||0),0);
+     const n=size?Math.min(99,Math.floor(got*100/size)):98;
+     label.textContent=msg+'　'+n+'%';bar.style.width=n+'%';
+   };
+   update();tick=setInterval(update,130);
+   if(!now)showTimer=setTimeout(()=>wait.hidden=false,220);
+ }
+ function finish(){
+   clearInterval(tick);clearTimeout(showTimer);
+   wait.hidden=true;busy=false;active=null;
+ }
+ function failure(err,action){
+   console.warn('Journey',String(err));
+   clearTimeout(showTimer);clearInterval(tick);
+   wait.hidden=false;label.textContent='网络连接不稳定，请重试';
+   again.hidden=false;again.onclick=()=>{again.hidden=true;action()};
+ }
+ function load(key) {
+   if(installed.has(key)&&key!=='core')return Promise.resolve();
+   if(promises.has(key))return promises.get(key);
+   const [name,bytes]=blobs[key];
+   const action=(async()=>{
+     for(let attempt=0;attempt<3;attempt++){
+       let timer;
+       const controller=new AbortController();
+       const watch=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),30000)};
+       try{
+         loaded[key]=0;watch();
+         const r=await fetch(name,{cache:attempt?'reload':'force-cache',signal:controller.signal});
+         if(!r.ok)throw Error(name+' '+r.status);
+         let bytesOut;
+         if(r.body&&r.body.getReader){
+           const reader=r.body.getReader();bytesOut=new Uint8Array(bytes);
+           for(;;){
+             const part=await reader.read();
+             if(part.done)break;
+             watch();bytesOut.set(part.value,loaded[key]);loaded[key]+=part.value.byteLength;
+           }
+         }else{bytesOut=new Uint8Array(await r.arrayBuffer());loaded[key]=bytesOut.length}
+         if(bytes!==loaded[key])throw Error(name+' incomplete');
+         return bytesOut;
+       }catch(err){if(attempt===2) throw err;await pause(450*(attempt+1))}
+       finally{clearTimeout(timer)}
+     }
+   })().catch(err=>{promises.delete(key);throw err});
+   promises.set(key,action);
+   return action;
+ }
+ function warm(keys){for(const k of keys||[])if(!installed.has(k))load(k).catch(()=>{})}
+ async function getImage(src){
+   if(previews.has(src))return previews.get(src);
+   const [key,start,length]=art[src];
+   const data=await load(key);
+   const url=URL.createObjectURL(new Blob([data.subarray(start,start+length)],{type:'image/webp'}));
+   objectURLs.push(url);previews.set(src,url);
+   return url;
+ }
+ async function menuNode(item){
+   const node=document.createElement(item.text?'span':item.action?'button':'div');
+   const {x,y,w,h}=item;
+   node.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;';
+   if(item.text)node.textContent=item.text;
+   else{
+     const img=new Image();img.alt='';img.draggable=false;
+     img.src=await getImage(item.src);
+     if(item.flip)img.style.transform='scaleY(-1)';
+     node.append(img);
+     if(item.action){
+       node.setAttribute('aria-label',names[item.name]||levels[+item.action.slice(-2)-1]||item.name);
+       node.onclick=()=>open(item.action);
+     }
+     await img.decode();
+   }
+   return node;
+ }
+ async function display(s) {
+   const keys=['core',...(packs[s]||[])];
+   loading(hint(s),keys,!current);
+   try{
+     await Promise.all(keys.map(load));
+     const elements=await Promise.all(menu[s].map(menuNode));
+     current=s;leaf.replaceChildren(...elements);leaf.hidden=false;
+     desk.dataset.screen=s;document.body.dataset.screen=s;
+     performance.mark('menu-'+s);finish();
+     if(s==='home'&&!entry){
+       entry=true;
+       requestAnimationFrame(()=>requestAnimationFrame(()=>{
+         warm(packs.prologue);
+         start();
+       }));
+     }
+     if(s==='prologue')warm(packs.map);
+     if(s==='map')warm(packs.brief01);
+   }catch(e){failure(e,()=>display(s))}
+ }
+ function open(s){
+   if(busy)return;
+   busy=true;
+   if(menu[s]&&!desk.hidden)display(s);
+   else openView(s);
+ }
+ function key(e){
+   if(desk.hidden||busy||e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
+   if(e.key==='Escape'||e.key==='F11'||e.key.toLowerCase()==='f'||/^[1-7]$/.test(e.key))e.stopImmediatePropagation();
+   if(e.key==='Escape'&&current!=='home')open('home');
+   if(current==='map'&&/^[1-7]$/.test(e.key))open('brief0'+e.key);
+   if(e.key==='F11'||e.key.toLowerCase()==='f'){
+     e.preventDefault(); if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{});
+   }
+ }
+ window.addEventListener('keydown',key,true);
+ let runtimeLoaded=false,started=false;
+ async function start(){
+   if(!entry||!runtimeLoaded||started)return;
+   started=true;
+   try{
+     if(Engine.getMissingFeatures({threads:false}).length)throw Error('WebGL 2');
+     engine=new Engine(conf);
+     const prepare=Promise.all([load('core'),load('base')]).then(([head,tail])=>{
+       const game=new Uint8Array(head.length+tail.length);
+       game.set(head);game.set(tail,head.length);
+       promises.delete('base');
+       return engine.preloadFile(game,'index.pck');
+     });
+     await Promise.all([engine.init('index'),prepare]);
+     await engine.start({args:['--main-pack','index.pck']});
+   }catch(e){noEngine(e)}
+ }
+ function noEngine(error){
+   engineFailure=error||Error('runtime');
+   readyGame(null);
+   console.warn('Engine startup',String(engineFailure));
+ }
+ async function wasm(){
+   const parts=await Promise.all(['engine1','engine2'].map(load));
+   const response=new Response(new Blob(parts,{type:'application/wasm'}));
+   promises.delete('engine1');promises.delete('engine2');
+   return response;
+ }
+ function connectGame(cb){
+   performance.mark('godot-ready');document.body.dataset.engine='ready';readyGame(cb);
+ }
+ async function openView(target){
+   busy=true;active=target;
+   const needed=(packs[target]||[]).filter(k=>!installed.has(k));
+   const keys=desk.hidden?needed:[...needed,'base','engine1','engine2'];
+   loading(hint(target),keys);
+   try{
+     const filesReady=Promise.all(needed.map(load));
+     if(/^brief/.test(target))warm(packs['play'+target.slice(-2)]);
+     const [cb,files]=await Promise.all([connected,filesReady]);
+     if(!cb||engineFailure)throw engineFailure||Error('Game unavailable');
+     for(let j=0;j<needed.length;j++){
+       const k=needed[j];if(pendingFiles.has(k))continue;
+       engine.copyToFS('/tmp/'+k+'.pck',files[j]);pendingFiles.add(k);
+     }
+     cb(target,needed.join(','));
+   }catch(e){
+     failure(e,()=>engineFailure?location.reload():openView(target));
+     if(String(e).includes('WebGL 2'))label.textContent='请用支持 WebGL 2 的浏览器打开';
+   }
+ }
+ function mounted(k){installed.add(k);pendingFiles.delete(k);promises.delete(k)}
+ function failed(k){
+   promises.delete(k);pendingFiles.delete(k);
+   failure('Mount failed: '+k,()=>openView(active));
+ }
+ function arrived(dest){
+   if(!desk.hidden){
+     desk.hidden=true;leaf.replaceChildren();
+     for(const url of objectURLs)URL.revokeObjectURL(url);
+     previews.clear();promises.delete('core');
+     window.removeEventListener('resize',resize);window.removeEventListener('keydown',key,true);
+     canvas.focus({preventScroll:true});
+   }
+   current=dest;document.body.dataset.screen=dest;
+   performance.mark('screen-'+dest);finish();
+   if(dest==='map')warm(packs.brief01);
+ }
+ busy=true;display('home');
+ return {wasm,connectGame,openView,mounted,failed,arrived,startEngine:()=>{runtimeLoaded=true;start()},noEngine};
+})();
+</script>
+<script src="runtime-61035f83.js" onload="Journey.startEngine()" onerror="Journey.noEngine()"></script>
+</body>
 </html>
-
